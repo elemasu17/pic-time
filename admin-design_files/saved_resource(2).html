@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<!-- saved from url=(0113)https://elivc.pic-time.com/professional?defaultEmail=anVzdGlucGFsbWVyMzcxMkB5eXp2bS5jb20%2C&startonboarding=false -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./uax7rug.css" rel="stylesheet">
+    <link href="./css2" rel="stylesheet">
+
+    <script src="./gsap.min.js"></script>
+    <script src="./ScrollTrigger.min.js"></script>
+    <script src="./ScrollToPlugin.min.js"></script>
+    <script src="./hls.js@latest"></script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: inherit;
+      }
+
+      .wrapper {
+        --text-color: #000000;
+        --background-color: #ffffff;
+        --primary-font-family: "Cormorant";
+        --primary-font-weight: 700;
+        --primary-font-style: normal;
+        --secondary-font-family: "garamond-premier-pro-display";
+        --secondary-font-weight: 400;
+        --secondary-font-style: normal;
+        --title-letter-spacing: 0em;
+        --date-letter-spacing: 0;
+        font-family: var(--primary-font-family);
+        font-weight: var(--primary-font-weight);
+        font-style: var(--primary-font-style);
+        background-color: var(--background-color);
+        height: 100vh;
+        height: 100svh;
+        position: relative;
+        overflow-x: hidden;
+        max-width: 2570px;
+        width: 100%;
+        margin: 0 auto;
+        overflow-y: hidden;
+        cursor: pointer;
+        opacity: 1;
+      }
+
+      .wrapper .cover {
+        width: 100%;
+        height: 90vh;
+        height: 90svh;
+        margin-top: 10vh;
+        margin-top: 10svh;
+        padding: 0;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover-media {
+        width: 100%;
+        height: 90vh;
+        height: 90svh;
+        object-fit: cover;
+      }
+
+      .wrapper .cover-content {
+        pointer-events: none;
+        position: fixed;
+        z-index: 1;
+        padding: 2svh 2svw;
+        display: flex;
+        align-items: center;
+        height: 10vh;
+        height: 10svh;
+        width: 100%;
+        background-color: var(--background-color);
+        max-width: 2570px;
+        box-sizing: border-box;
+        opacity: 1;
+      }
+
+      .wrapper .cover-title-wrapper {
+        margin: 0;
+        max-height: 6vh;
+        max-height: 6svh;
+        flex: 0 0 auto;
+        max-width: 55vw;
+      }
+
+      .wrapper .cover-title {
+        font-family: var(--primary-font-family);
+        font-size: var(--gallery-name-size-md);
+        font-weight: var(--primary-font-weight);
+        font-style: var(--primary-font-style);
+        color: var(--text-color);
+        letter-spacing: var(--title-letter-spacing);
+        opacity: 1;
+      }
+
+      .wrapper .cover-date {
+        color: var(--text-color);
+        font-size: var(--gallery-date-size-md);
+        font-family: var(--secondary-font-family);
+        font-weight: var(--secondary-font-weight);
+        font-style: var(--secondary-font-style);
+        letter-spacing: var(--date-letter-spacing);
+        max-height: 6vh;
+        max-height: 6svh;
+        flex: 0 0 auto;
+        max-width: 8vw;
+        line-height: normal;
+        text-align: right;
+        white-space: nowrap;
+        margin-left: 2vw;
+        margin-left: 2svw;
+        opacity: 1;
+      }
+
+      .wrapper .cover-content-divider {
+        margin: 0 2vw;
+        margin: 0 2svw;
+        display: inline-block;
+        width: 100%;
+        min-width: 5svw;
+        height: 1.37px;
+        background-color: var(--text-color);
+        opacity: 1;
+      }
+
+      .wrapper.no-date .cover-date {
+        display: none;
+      }
+
+      .wrapper .cover-logo {
+        align-items: center;
+        display: flex;
+        height: calc(8vh * var(--logo-scale, 1));
+        height: calc(8svh * var(--logo-scale, 1));
+        flex: 0 0 auto;
+        max-width: calc(20vw * var(--logo-scale, 1));
+      }
+
+      .wrapper .cover-logo-wrapper {
+        position: relative;
+        max-width: calc(8vw * var(--logo-scale, 1));
+        height: 100%;
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+      }
+
+      .wrapper .cover-logo img {
+        object-fit: contain;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+      }
+
+      .wrapper .cover-logo .cover-logo-text {
+        font-size: calc(clamp(14px, 1svw, 40px) * var(--logo-scale, 1));
+        letter-spacing: 0;
+        font-family: var(--secondary-font-family);
+        font-weight: var(--secondary-font-weight);
+        color: var(--text-color);
+        max-width: 20vw;
+        opacity: 1;
+      }
+
+      @media (max-width: 768px) and (orientation: portrait) {
+        .wrapper .cover {
+          position: absolute;
+          top: 28svh;
+          height: 30svh;
+          margin-top: 0;
+        }
+
+        .wrapper .cover:after {
+          height: 100%;
+        }
+
+        .cover-media {
+          height: 100%;
+        }
+
+        .wrapper .cover-content {
+          position: relative;
+          z-index: 0;
+          padding: 0 8svw;
+          height: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .wrapper .cover-content-divider {
+          display: none;
+        }
+
+        .wrapper .cover-title-wrapper {
+          max-width: 65vw;
+          display: flex;
+          align-items: flex-end;
+          transform: unset;
+          position: absolute;
+          bottom: 78vh;
+          max-height: 14svh;
+          flex: 1;
+        }
+
+        .wrapper .cover-title {
+          position: relative;
+          display: flex;
+          align-items: center;
+          font-size: var(--gallery-name-size-sm);
+          line-height: 1;
+          max-height: 14vh;
+          max-width: 100%;
+        }
+
+        .wrapper .cover-title-wrapper::after {
+          position: absolute;
+          right: -8vw;
+          top: 50%;
+          transform: translate(100%, -50%);
+          content: "";
+          display: inline-block;
+          max-width: calc(84vw - 100%);
+          width: calc(84vw - 100%);
+          min-width: 5vw;
+          height: 1.37px;
+          background-color: var(--text-color);
+          opacity: 1;
+        }
+
+        .wrapper .cover-date::before {
+          content: "";
+          position: absolute;
+          left: -8vw;
+          transform: translateX(-100%);
+          display: inline-block;
+          max-width: calc(84vw - 100%);
+          width: calc(84vw - 100%);
+          min-width: 5vw;
+          height: 1.37px;
+          background-color: var(--text-color);
+          opacity: 1;
+        }
+
+        .wrapper .cover-date {
+          align-items: center;
+          position: absolute;
+          font-size: var(--gallery-date-size-sm);
+          width: 90vw;
+          height: 4svh;
+          top: 62svh;
+          right: 8svw;
+          display: flex;
+          justify-content: center;
+          max-width: fit-content;
+        }
+
+        .wrapper .cover-logo-wrapper {
+          max-width: calc(30svw * var(--logo-scale, 1));
+          display: flex;
+          justify-content: flex-start;
+          align-items: flex-end;
+        }
+
+        .wrapper .cover-logo {
+          position: absolute;
+          bottom: 8svh;
+          height: calc(6svh * var(--logo-scale, 1));
+          justify-content: flex-start;
+          align-items: flex-end;
+          margin-left: 0;
+          max-width: unset;
+        }
+
+        .wrapper .cover-logo .cover-logo-text {
+          font-size: calc(clamp(14px, 4svw, 40px) * var(--logo-scale, 1));
+          max-width: 100%;
+        }
+
+        .wrapper.no-date .cover {
+          top: 35svh;
+        }
+      }
+
+      @keyframes fade-in {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        -webkit-animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+        animation: fade-in 1.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+      }
+    </style>
+  <link href="./css2(1)" rel="stylesheet" data-pt-designs="primary-1"><link href="./css2(1)" rel="stylesheet" data-pt-designs="secondary-1"></head>
+  <body style="">
+    <div class="wrapper fade-in" id="custom-cover-wrapper" style="--background-color: #f6f6f6; --text-color: #222222; --gallery-name-size-sm: clamp(14px, 7svw, 15svw); --gallery-name-size-md: clamp(14px, 1.6svw, 3svw); --title-letter-spacing: 0em; --gallery-date-size-sm: clamp(14px, 4.5svw, 6svw); --gallery-date-size-md: clamp(14px, 1.5svw, 3svw); --date-letter-spacing: 0em; --photog-name-size-sm: clamp(14px, 4svw, 4svw); --photog-name-size-md: clamp(14px, 1svw, 1svw); --primary-font-family: &quot;Newsreader&quot;; --primary-font-weight: 500; --primary-font-style: normal; --secondary-font-family: &quot;Newsreader&quot;; --secondary-font-weight: 500; --secondary-font-style: normal;">
+      <div class="cover-content">
+        <div class="cover-title-wrapper">
+          <div id="gallery-name" class="cover-title" style="line-height: normal;">TEST</div>
+        </div>
+
+        <div id="gallery-date" class="cover-date" style="line-height: normal;">Jun 27, 2026 </div>
+
+        <div class="cover-content-divider"></div>
+
+        <div id="cover-logo-block" class="cover-logo" style="--logo-scale: 1;">
+          
+          <div class="cover-logo-text" id="cover-logo-text">Gallery by elivc</div>
+        </div>
+      </div>
+      <div id="media-wrapper" class="cover"><img src="./12132168631.jpg" class="cover-media" style="object-position: 50% 50%;"></div>
+    <style>.wrapper,
+.wrapper .cover-content { opacity: 0.2; }</style></div>
+    
+    <script>
+      (function () {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.registerPlugin(ScrollToPlugin);
+        let resizeHandler;
+        let clickHandler;
+        let observer;
+        let hlsInstances;
+
+        function _setupCover(shadowRoot, scrollableContainer) {
+          if (resizeHandler) {
+            window.removeEventListener("resize", resizeHandler);
+          }
+
+          resizeHandler = () => {
+            _setupCover(shadowRoot, scrollableContainer);
+          };
+
+          window.addEventListener("resize", resizeHandler);
+
+          let nameElement = shadowRoot.querySelector("#gallery-name");
+          let dateElement = shadowRoot.querySelector("#gallery-date");
+
+          nameElement.style.fontSize = "";
+          adjustFontSize(nameElement);
+
+          if (dateElement) {
+            dateElement.style.fontSize = "";
+            adjustFontSize(dateElement);
+          }
+
+          const wrapper = shadowRoot.querySelector("#custom-cover-wrapper");
+          const coverContent = shadowRoot.querySelector(".cover-content");
+          const nextSection =
+            shadowRoot.host?.nextElementSibling ??
+            shadowRoot.host?.parentElement.nextElementSibling;
+          const contentSize = coverContent.offsetHeight;
+          const screenHeight = window.innerHeight;
+          const baseHeight = 1000;
+          const minHeight = 500;
+          const baseDuration = 0.7;
+          const minDuration = 1.2;
+          const multiplier =
+            (minDuration - baseDuration) / (baseHeight - minHeight);
+          const duration = Math.max(
+            0.5,
+            +(baseDuration + (baseHeight - screenHeight) * multiplier).toFixed(
+              2,
+            ),
+          );
+          let scrollTimeline;
+          const mediaElement = shadowRoot.querySelector(".cover-media");
+          const parallaxSettings = {
+            speed: 0.4,
+            offsetStart: 0,
+            offsetEnd: 100,
+            easing: "ease-out",
+            maxTranslateY:
+              window.innerHeight / 3 > 400 ? 400 : window.innerHeight / 3,
+          };
+
+          const cleanupAnimations = () => {
+            ScrollTrigger.getAll().forEach((t) => {
+              if (t.trigger && t.trigger.getRootNode() === shadowRoot) t.kill();
+            });
+            gsap.killTweensOf(shadowRoot.querySelectorAll("*"));
+          };
+
+          cleanupAnimations();
+
+          observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              if (mutation.removedNodes.length) {
+                mutation.removedNodes.forEach((removedNode) => {
+                  if (removedNode === shadowRoot.host) {
+                    cleanupAnimations();
+                  }
+                });
+              }
+            });
+          });
+
+          const parentElement = shadowRoot.host?.parentNode || document;
+          observer.observe(parentElement, { childList: true, subtree: false });
+
+          if (scrollableContainer && window.innerWidth > 768) {
+            ScrollTrigger.create({
+              trigger: wrapper,
+              scroller: scrollableContainer,
+              start: () => wrapper.offsetHeight,
+              onEnter: () => {
+                gsap.set(coverContent, { position: "static" });
+              },
+              onLeaveBack: () => {
+                gsap.set(coverContent, { position: "fixed" });
+              },
+              id: "position-control",
+            });
+
+            scrollTimeline = gsap.timeline({
+              scrollTrigger: {
+                trigger: wrapper,
+                scroller: scrollableContainer,
+                start: "top top",
+                end: () => `+=${window.innerHeight}`,
+                scrub: true,
+              },
+            });
+
+            if (mediaElement) {
+              scrollTimeline.to(mediaElement, {
+                y: parallaxSettings.maxTranslateY,
+                ease: parallaxSettings.easing,
+                duration: 1,
+              });
+            }
+          }
+
+          const animateToContent = () => {
+            if (!nextSection || !scrollableContainer) return;
+
+            gsap.to(scrollableContainer, {
+              scrollTo: { y: window.innerHeight },
+              duration,
+              ease: "power2.out",
+            });
+          };
+
+          if (clickHandler) {
+            wrapper.removeEventListener("click", clickHandler);
+          }
+
+          clickHandler = () => {
+            animateToContent();
+          };
+
+          wrapper.addEventListener("click", clickHandler);
+          // Required: recalculates all ScrollTrigger positions after this design initializes.
+          // Other designs may load later and shift the page layout, making positions stale.
+          ScrollTrigger.refresh();
+        }
+
+        function adjustFontSize(element) {
+          const parent = element.parentElement;
+          if (!parent) {
+            return;
+          }
+
+          let fontSize = parseFloat(window.getComputedStyle(element).fontSize);
+          element.style.lineHeight = "normal";
+
+          while (
+            (element.scrollWidth > parent.clientWidth ||
+              element.scrollHeight > parent.clientHeight) &&
+            fontSize > 14
+          ) {
+            fontSize--;
+            element.style.fontSize = fontSize + "px";
+          }
+          if (window.innerWidth < 768) {
+            element.style.lineHeight = "1";
+          }
+        }
+
+        function getFontSize(
+          { minSizeInPx, sizeInPercentage, maxSizeInPx },
+          sizeFactor = 1,
+        ) {
+          return `clamp(${minSizeInPx}, ${sizeInPercentage * sizeFactor}svw, ${maxSizeInPx})`;
+        }
+
+        let fontCounter = { primary: 0, secondary: 0 };
+        function loadFont(fontType, url) {
+          fontCounter[fontType]++;
+          const uniqueId = `${fontType}-${fontCounter[fontType]}`;
+
+          const existingFontLinks = document.head.querySelectorAll(
+            `link[data-pt-designs^="${fontType}-"]`,
+          );
+          existingFontLinks.forEach((link) => link.remove());
+
+          const link = document.createElement("link");
+          link.href = url;
+          link.rel = "stylesheet";
+          link.setAttribute("data-pt-designs", uniqueId);
+          document.head.appendChild(link);
+
+          return new Promise((resolve) => {
+            link.onload = () => {
+              resolve();
+            };
+            link.onerror = () => {
+              resolve();
+            };
+          });
+        }
+
+        function getMimeType(url) {
+          const extension = url.split(".").pop().toLowerCase();
+          const mimeTypes = {
+            mp4: "video/mp4",
+            webm: "video/webm",
+            ogg: "video/ogg",
+            ogv: "video/ogg",
+            mov: "video/quicktime",
+            avi: "video/x-msvideo",
+            "3gp": "video/3gpp",
+            "3gpp": "video/3gpp",
+            mpeg: "video/mpeg",
+            mpg: "video/mpeg",
+            m3u8: "application/vnd.apple.mpegurl",
+            ts: "video/mp2t",
+            m4v: "video/x-m4v",
+          };
+          return mimeTypes[extension] || "video/mp4";
+        }
+
+        function setupVideoTrimming(video, start, end) {
+          const startTime = start ? start / 1000 : 0;
+          const endTime = end ? end / 1000 : null;
+
+          if (startTime > 0) {
+            video.currentTime = startTime;
+          }
+
+          // Handle looping with trimming
+          const handleTimeUpdate = () => {
+            if (endTime !== null && video.currentTime >= endTime) {
+              video.currentTime = startTime;
+            }
+          };
+
+          // Handle seeking to ensure video stays within bounds
+          const handleSeeking = () => {
+            if (video.currentTime < startTime) {
+              video.currentTime = startTime;
+            } else if (endTime !== null && video.currentTime > endTime) {
+              video.currentTime = startTime;
+            }
+          };
+
+          video.addEventListener("timeupdate", handleTimeUpdate);
+          video.addEventListener("seeking", handleSeeking);
+
+          // When video is loaded, seek to start time
+          const handleLoadedData = () => {
+            if (startTime > 0) {
+              video.currentTime = startTime;
+            }
+          };
+
+          video.addEventListener("loadeddata", handleLoadedData);
+
+          return () => {
+            video.removeEventListener("timeupdate", handleTimeUpdate);
+            video.removeEventListener("seeking", handleSeeking);
+            video.removeEventListener("loadeddata", handleLoadedData);
+          };
+        }
+
+        function adjustMediaArraySize(array, minAmount, maxAmount) {
+          const currentLength = array.length;
+
+          if (currentLength > maxAmount) {
+            return array.slice(0, maxAmount);
+          }
+
+          if (currentLength < minAmount) {
+            if (currentLength === 0) {
+              return [];
+            }
+
+            const result = [...array];
+            let originalIndex = 0;
+            while (result.length < minAmount) {
+              result.push(array[originalIndex % currentLength]);
+              originalIndex++;
+            }
+            return result;
+          }
+
+          return array;
+        }
+
+        function adjustDateFormat(dateText) {
+          if (dateText.includes(" ")) {
+            const words = dateText.split(" ");
+            if (words[0].length > 3) {
+              words[0] = words[0].slice(0, 3);
+            }
+            return words.join(" ");
+          }
+          return dateText;
+        }
+
+        /**
+         * Initialize the cover functionality
+         * @param {CoverOptions} options
+         */
+        function initPTDesigns(options) {
+          const {
+            media,
+            colors,
+            opacities,
+            fonts,
+            logo,
+            logoScale,
+            texts,
+            scrollableContainer,
+            shadowRoot,
+          } = options;
+
+          const nameElement = shadowRoot.querySelector("#gallery-name");
+          const dateElement = shadowRoot.querySelector("#gallery-date");
+
+          const galleryNameText = texts?.find(
+            (txt) => txt.id === "title",
+          )?.text;
+          const galleryNameSizeSm =
+            texts?.find((txt) => txt.id === "title")?.sizeInPercentage?.sm || 7;
+          const galleryNameSizeMd =
+            texts?.find((txt) => txt.id === "title")?.sizeInPercentage?.md || 1.6;
+          const galleryDate = texts?.find((text) => text.id === "gallerydate");
+          const galleryDateText = texts?.find(
+            (txt) => txt.id === "gallerydate",
+          )?.text;
+          const wrapperRoot = shadowRoot.querySelector("#custom-cover-wrapper");
+          if (!galleryDate || !galleryDateText || !galleryDateText.replace(/[​-‍﻿\s]/g, "").length) {
+            wrapperRoot?.classList.add("no-date");
+          } else {
+            wrapperRoot?.classList.remove("no-date");
+          }
+          const galleryDateSizeSm =
+            texts?.find((txt) => txt.id === "gallerydate")?.sizeInPercentage
+              ?.sm || 4.5;
+          const galleryDateSizeMd =
+            texts?.find((txt) => txt.id === "gallerydate")?.sizeInPercentage
+              ?.md || 1.5;
+          const photogNameSizeSm =
+            texts?.find((txt) => txt.id === "brandname")?.sizeInPercentage
+              ?.sm || 4;
+          const photogNameSizeMd =
+            texts?.find((txt) => txt.id === "brandname")?.sizeInPercentage
+              ?.md || 1;
+          const photographerNameText = texts?.find(
+            (txt) => txt.id === "brandname",
+          )?.text;
+
+          const mediaWrapper = shadowRoot.getElementById("media-wrapper");
+
+          while (mediaWrapper.firstChild) {
+            mediaWrapper.removeChild(mediaWrapper.firstChild);
+          }
+
+          hlsInstances = [];
+
+          const filteredMedia = adjustMediaArraySize(media, 1, 1);
+
+          filteredMedia?.forEach(({ url, type, focal, start, end }) => {
+            if (type === "image") {
+              const img = document.createElement("img");
+              img.src = url;
+              img.className = "cover-media";
+              if (focal) {
+                const [x, y] = focal
+                  .split(",")
+                  .map((coord) => `${coord.trim()}%`);
+                img.style.objectPosition = `${x} ${y}`;
+              }
+              mediaWrapper.appendChild(img);
+            }
+            if (type === "video") {
+              const video = document.createElement("video");
+              video.className = "cover-media";
+              video.autoplay = true;
+              video.loop = true;
+              video.muted = true;
+              video.setAttribute("muted", "");
+              video.setAttribute("playsinline", "");
+              video.setAttribute("webkit-playsinline", "");
+              if (focal) {
+                const [x, y] = focal
+                  .split(",")
+                  .map((coord) => `${coord.trim()}%`);
+                video.style.objectPosition = `${x} ${y}`;
+              }
+
+              let cleanupTrimming = null;
+              if (start !== undefined || end !== undefined) {
+                cleanupTrimming = setupVideoTrimming(video, start, end);
+              }
+
+              if (url.toLowerCase().endsWith(".m3u8")) {
+                if (typeof Hls !== "undefined" && Hls.isSupported()) {
+                  const hls = new Hls();
+
+                  hlsInstances.push(hls);
+                  hls.loadSource(url);
+                  hls.attachMedia(video);
+                  hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    if (start !== undefined || end !== undefined) {
+                      if (cleanupTrimming) cleanupTrimming();
+                      cleanupTrimming = setupVideoTrimming(video, start, end);
+                    }
+
+                    video.play().catch((error) => {
+                      console.error(`Playback error ${url}:`, error);
+                    });
+                  });
+                  hls.on(Hls.Events.ERROR, (event, data) => {
+                    if (data.fatal) {
+                      console.error(`HLS error for ${url}:`, data);
+                      video.src = url;
+
+                      if (start !== undefined || end !== undefined) {
+                        if (cleanupTrimming) cleanupTrimming();
+                        cleanupTrimming = setupVideoTrimming(video, start, end);
+                      }
+
+                      video.play().catch((error) => {
+                        console.error(`Native playback error ${url}:`, error);
+                      });
+                    }
+                  });
+                } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+                  video.src = url;
+
+                  if (start !== undefined || end !== undefined) {
+                    if (cleanupTrimming) cleanupTrimming();
+                    cleanupTrimming = setupVideoTrimming(video, start, end);
+                  }
+                  video.play().catch((error) => {
+                    console.error(`Playback error ${url}:`, error);
+                  });
+                } else {
+                  console.error(`HLS not supported for ${url}`);
+                }
+              } else {
+                const mimeType = getMimeType(url);
+                if (video.canPlayType(mimeType)) {
+                  video.src = url;
+
+                  if (start !== undefined || end !== undefined) {
+                    if (cleanupTrimming) cleanupTrimming();
+                    cleanupTrimming = setupVideoTrimming(video, start, end);
+                  }
+
+                  video.play().catch((error) => {
+                    console.error(`Playback error ${url}:`, error);
+                  });
+                } else {
+                  console.error(`Format ${url} not supported by browser`);
+                }
+              }
+
+              mediaWrapper.appendChild(video);
+            }
+          });
+
+          const coverWrapper = shadowRoot.querySelector(
+            "#custom-cover-wrapper",
+          );
+
+          colors?.forEach(({ id, color }) => {
+            coverWrapper.style.setProperty(`--${id}-color`, color);
+          });
+
+          const textIdToSelector = {
+            title: "#gallery-name",
+            gallerydate: "#gallery-date",
+            brandname: "#cover-logo-text",
+          };
+
+          opacities?.forEach(({ id, opacity: value }) => {
+            if (value == null || value === "" || !Number.isFinite(Number(value))) return;
+            const colorVar = `--${id}-color`;
+            const matchedOpacitySelectors = new Set();
+            shadowRoot.querySelectorAll("style").forEach((styleEl) => {
+              const sheet = styleEl.sheet;
+              if (!sheet) return;
+              const walk = (rules) => {
+                for (const rule of rules) {
+                  if (rule.style) {
+                    const c = rule.style.getPropertyValue("color");
+                    const bg = rule.style.getPropertyValue("background-color");
+                    if (c.includes(`var(${colorVar})`) || bg.includes(`var(${colorVar})`)) {
+                      matchedOpacitySelectors.add(rule.selectorText);
+                    }
+                  }
+                  if (rule.cssRules) walk(rule.cssRules);
+                }
+              };
+              walk(sheet.cssRules);
+            });
+            if (matchedOpacitySelectors.size > 0) {
+              const opacityOverrideStyle = document.createElement("style");
+              opacityOverrideStyle.textContent =
+                Array.from(matchedOpacitySelectors).join(",\n") +
+                ` { opacity: ${Number(value)}; }`;
+              shadowRoot.querySelector("#custom-cover-wrapper").appendChild(opacityOverrideStyle);
+            }
+            const textSelector = textIdToSelector[id];
+            if (textSelector) {
+              const textOpacityStyle = document.createElement("style");
+              textOpacityStyle.textContent = `${textSelector} { opacity: ${Number(value)}; }`;
+              shadowRoot.querySelector("#custom-cover-wrapper").appendChild(textOpacityStyle);
+            }
+          });
+
+          // -------------Setting font size and text variables------------- //
+          texts.forEach((text) => {
+            if (text.id === "title") {
+              coverWrapper.style.setProperty(
+                "--gallery-name-size-sm",
+                getFontSize(
+                  {
+                    minSizeInPx: "14px",
+                    sizeInPercentage: galleryNameSizeSm,
+                    maxSizeInPx: "15svw",
+                  },
+                  text.styling?.sm?.sizeFactor,
+                ),
+              );
+              coverWrapper.style.setProperty(
+                "--gallery-name-size-md",
+                getFontSize(
+                  {
+                    minSizeInPx: "14px",
+                    sizeInPercentage: galleryNameSizeMd,
+                    maxSizeInPx: "3svw",
+                  },
+                  text.styling?.md?.sizeFactor,
+                ),
+              );
+
+              if (nameElement && galleryNameText) {
+                const baseLetterSpacing = 0;
+                const isDesktop = window.innerWidth > 768;
+                const factor = isDesktop
+                  ? text.styling?.md?.letterspacingFactor
+                  : text.styling?.sm?.letterspacingFactor;
+
+                coverWrapper.style.setProperty(
+                  "--title-letter-spacing",
+                  `${baseLetterSpacing + (factor || 0)}em`,
+                );
+                nameElement.textContent = galleryNameText;
+              }
+            } else if (text.id === "gallerydate") {
+              coverWrapper.style.setProperty(
+                "--gallery-date-size-sm",
+                getFontSize(
+                  {
+                    minSizeInPx: "14px",
+                    sizeInPercentage: galleryDateSizeSm,
+                    maxSizeInPx: "6svw",
+                  },
+                  text.styling?.sm?.sizeFactor,
+                ),
+              );
+              coverWrapper.style.setProperty(
+                "--gallery-date-size-md",
+                getFontSize(
+                  {
+                    minSizeInPx: "14px",
+                    sizeInPercentage: galleryDateSizeMd,
+                    maxSizeInPx: "3svw",
+                  },
+                  text.styling?.md?.sizeFactor,
+                ),
+              );
+
+              if (dateElement && galleryDateText) {
+                const baseLetterSpacing = 0;
+                const isDesktop = window.innerWidth > 768;
+                const factor = isDesktop
+                  ? text.styling?.md?.letterspacingFactor
+                  : text.styling?.sm?.letterspacingFactor;
+
+                coverWrapper.style.setProperty(
+                  "--date-letter-spacing",
+                  `${baseLetterSpacing + (factor || 0)}em`,
+                );
+                dateElement.textContent = adjustDateFormat(galleryDateText);
+              }
+            } else if (text.id === "brandname") {
+              coverWrapper.style.setProperty(
+                "--photog-name-size-sm",
+                getFontSize({
+                  minSizeInPx: "14px",
+                  sizeInPercentage: photogNameSizeSm,
+                  maxSizeInPx: "4svw",
+                }),
+              );
+              coverWrapper.style.setProperty(
+                "--photog-name-size-md",
+                getFontSize({
+                  minSizeInPx: "14px",
+                  sizeInPercentage: photogNameSizeMd,
+                  maxSizeInPx: "1svw",
+                }),
+              );
+            }
+          });
+
+          const logoElement = shadowRoot.querySelector("#cover-logo");
+
+          if (logo) {
+            logoElement.setAttribute("src", logo);
+          } else if (photographerNameText) {
+            const coverLogoWrapper = shadowRoot.querySelector(
+              "#cover-logo-wrapper",
+            );
+            coverLogoWrapper?.remove();
+            const coverLogoText = shadowRoot.querySelector("#cover-logo-text");
+            coverLogoText.innerText = `Gallery by ${photographerNameText}`;
+          }
+          if (logoScale != null && logoScale !== "" && Number.isFinite(Number(logoScale))) {
+            const coverLogoEl = shadowRoot.querySelector(".cover-logo");
+            if (coverLogoEl) coverLogoEl.style.setProperty("--logo-scale", String(Number(logoScale)));
+          }
+
+          const defaultFonts = [
+            {
+              id: "primary",
+              family: "Cormorant",
+              weight: 500,
+              style: "normal",
+              url: "https://fonts.googleapis.com/css2?family=Cormorant:wght@500&display=swap",
+            },
+            {
+              id: "secondary",
+              family: "garamond-premier-pro-display",
+              weight: 400,
+              style: "normal",
+              url: "https://use.typekit.net/uax7rug.css",
+            },
+          ];
+
+          const customFontMap = Object.fromEntries(
+            (fonts || []).map((f) => [f.id, f]),
+          );
+
+          const fontsToProcess = defaultFonts.map((defaultFont) => {
+            return customFontMap[defaultFont.id] || defaultFont;
+          });
+
+          const fontPromises = fontsToProcess.map(
+            ({ id, family, weight, style, url }) => {
+              coverWrapper.style.setProperty(
+                `--${id}-font-family`,
+                `"${family}"`,
+              );
+              coverWrapper.style.setProperty(`--${id}-font-weight`, weight);
+              coverWrapper.style.setProperty(
+                `--${id}-font-style`,
+                style || "normal",
+              );
+              if (url) {
+                return loadFont(id, url);
+              }
+              return Promise.resolve();
+            },
+          );
+
+          Promise.all(fontPromises).then(() => {
+            document.fonts.ready.then(() => {
+              requestAnimationFrame(() => {
+                adjustFontSize(nameElement);
+                adjustFontSize(dateElement);
+              });
+            });
+          });
+
+          if (!fonts || !fonts.length) {
+            adjustFontSize(nameElement);
+            adjustFontSize(dateElement);
+          }
+
+          _setupCover(shadowRoot, scrollableContainer);
+        }
+
+        function destroyPTDesignsSideEffects(shadowRoot) {
+          if (resizeHandler) {
+            window.removeEventListener("resize", resizeHandler);
+            resizeHandler = null;
+          }
+          if (window.resizeHandler) {
+            window.removeEventListener("resize", window.resizeHandler);
+            window.resizeHandler = null;
+          }
+
+          const wrapper = shadowRoot.getElementById("custom-cover-wrapper");
+          if (clickHandler && wrapper) {
+            wrapper.removeEventListener("click", clickHandler);
+            clickHandler = null;
+          }
+
+          if (observer) {
+            observer.disconnect();
+            observer = null;
+          }
+
+          const mediaWrapper = shadowRoot.getElementById("media-wrapper");
+          const videos = mediaWrapper.querySelectorAll("video");
+          if (videos.length) {
+            videos.forEach((video) => {
+              if (video.timeUpdateHandler) {
+                video.removeEventListener(
+                  "timeupdate",
+                  video.timeUpdateHandler,
+                );
+                delete video.timeUpdateHandler;
+              }
+              if (video.seekingHandler) {
+                video.removeEventListener("seeking", video.seekingHandler);
+                delete video.seekingHandler;
+              }
+              if (video.loadedDataHandler) {
+                video.removeEventListener(
+                  "loadeddata",
+                  video.loadedDataHandler,
+                );
+                delete video.loadedDataHandler;
+              }
+              if (video.canPlayHandler) {
+                video.removeEventListener("canplay", video.canPlayHandler);
+                delete video.canPlayHandler;
+              }
+            });
+          }
+
+          hlsInstances.forEach((hls) => {
+            hls.detachMedia();
+            hls.off(Hls.Events.MANIFEST_PARSED);
+            hls.off(Hls.Events.ERROR);
+            hls.destroy();
+          });
+          hlsInstances = [];
+
+          const fontLinks = document.head.querySelectorAll(
+            'link[data-pt-designs="true"]',
+          );
+          fontLinks.forEach((link) => {
+            link.onload = null;
+          });
+        }
+
+        (function () {
+    const ptdesign_id = "ptdesign_128";
+    let ptdesign_lastconfig = null;
+    let ptdesign_sourceframe = null;
+    window.addEventListener('ptdesignsmessage', handleBrowserMessages);
+    window.addEventListener('message', handleBrowserMessages);
+    
+
+    function addingAnimationsCTA() {
+        if (document.getElementById("pt_audio") != null)
+            return;
+        const html = `
+    <style>
+    .pt-audio{
+        position:absolute;
+        background-color:white;
+        right:0;
+        top:0;
+        width:60px;
+        opacity: 1;
+    }
+    .pt-render{
+        position:absolute;
+        background-color:white;
+        right:100px;
+        top:0;
+        width:80px;
+        opacity: 1;
+    }
+
+    @keyframes pt-fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    .pt-hide{
+        animation: fadeOut 1.5s ease-out forwards;
+    }
+    </style>
+    <div id="pt_audio" class="pt-audio">Audio</div>
+    <div id="pt_render" class="pt-render">Download</div>
+    `;
+        const newelement = document.createElement("div");
+        newelement.innerHTML = html;
+        document.body.appendChild(newelement);
+        document.getElementById("pt_audio").addEventListener("click", audioClicked);
+        document.getElementById("pt_render").addEventListener("click", shareClicked);
+        console.log("PTDesigns adding controls");
+
+    }
+
+    let ptdesigns_showcontroltimeout = null
+    let ptdesigns_allowaudio = false;
+    function showControls() {
+        addingAnimationsCTA();
+        document.getElementById("pt_audio").classList.remove("pt-hide");
+        document.getElementById("pt_render").classList.remove("pt-hide");
+        if (ptdesigns_showcontroltimeout)
+            clearTimeout(ptdesigns_showcontroltimeout);
+        ptdesigns_showcontroltimeout = setTimeout(() => {
+            document.getElementById("pt_audio").classList.add("pt-hide");
+            document.getElementById("pt_render").classList.add("pt-hide");
+            ptdesigns_showcontroltimeout = null;
+        }, 2000);
+    }
+
+    function initPTDesigns_audiomanagement(config) {
+        const elm = document.getElementById("pt_audio")
+        if (elm) {
+            elm.textContent = ptdesigns_allowaudio ? "Mute" : "Audio";
+        }
+        if (ptdesigns_allowaudio)
+            initPTDesigns(config);
+        else
+            initPTDesigns({ ...config, audio: [] });
+    }
+
+    function audioClicked() {
+        ptdesigns_allowaudio = !ptdesigns_allowaudio;
+        initPTDesigns_audiomanagement(ptdesign_lastconfig);
+    }
+
+    function shareClicked() {
+        ptdesigns_allowaudio = true;
+        ptDesigns_record(ptdesign_lastconfig);
+    }
+
+    function ptDesigns_record(msg) {
+        recordPTDesigns(msg).then((mediafile) => {
+            ptdesign_sourceframe.postMessage({
+                type: "ptdesigns-recordedcontent",
+                pictime: true,
+                msg: {
+                    mediafile, ptdesign_id
+                }
+            }, "*")
+            initPTDesigns_audiomanagement(ptdesign_lastconfig);
+        }).catch((error) => {
+            ptdesign_sourceframe.postMessage({
+                type: "ptdesigns-recordingerror",
+                pictime: true,                
+                msg: { ...error, ptdesign_id }
+            }, "*")
+            initPTDesigns_audiomanagement(ptdesign_lastconfig);
+        });
+    }
+
+    function stopAudioAndChangeContent() {
+        if (!ptdesign_lastconfig) return;
+        const audioElements = ptdesign_lastconfig.shadowRoot.getElementsByTagName('audio');
+        console.log("Stopping audio elements", audioElements);
+        for (let i = 0; i < audioElements.length; i++) {
+            audioElements[i].pause();
+        }
+    }
+    function handleBrowserMessages(event) {
+        const data = event.data || event.details;
+        if (!data || !data.pictime || (data.msg && data.msg.id && data.msg.id != ptdesign_id))
+            return;
+
+        ptdesign_sourceframe = event.source;
+        switch (data.type) {
+            case "ptdesigns-config":
+                stopAudioAndChangeContent();
+                ptdesign_lastconfig = Object.assign({ shadowRoot: data.shadowRoot || document }, data.msg);
+                if (ptdesign_lastconfig.addControls) {
+                    showControls();
+                }
+                initPTDesigns_audiomanagement(ptdesign_lastconfig);
+                break;
+
+            case "ptdesigns-stopaudio":
+                stopAudioAndChangeContent();
+                break;
+            
+            case "ptdesigns-destroy":
+                // stop animations
+                if (typeof cancelAnimations == "function") cancelAnimations();
+                if (typeof cancelAudio == "function") cancelAudio();
+                // destroy audio context (just in case if something went wrong)
+                break;
+
+            case "ptdesigns-bind-size":
+                event.source.postMessage({
+                    type: "ptdesigns-windowsize",
+                    pictime: true,
+                    msg: {
+                        ptdesign_id,
+                        uniqueId: data.msg.uniqueId,
+                        width: document.body.clientWidth,
+                        height: document.body.clientHeight
+                    }
+                }, "*");
+                break;
+
+            case "ptdesigns-record":
+                ptDesigns_record(data.msg || ptdesign_lastconfig);
+                break;
+            case "ptdesigns-ping":
+                event.source.postMessage({
+                    type: "ptdesigns-pong",
+                    pictime: true,                    
+                    msg: { ptdesign_id }
+                }, "*");
+                break;
+        }
+    }
+})();
+
+/*pic-time proprietary code. any use outside of a licensed pic-time site is not allowed*/var _pictimeProduction=true;
+
+      })();
+    </script>
+  
+
+</body></html>
